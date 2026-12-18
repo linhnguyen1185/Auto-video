@@ -81,4 +81,4 @@ Runtime data is written next to the code in `du-lieu/` (imported media, caches) 
 
 ## License
 
-No license has been chosen yet; until one is added, all rights are reserved by the author.
+[MIT](LICENSE). Third-party components (ffmpeg, Whisper models, OpenCV, Remotion, fonts from Google Fonts) keep their own licenses; note in particular that Remotion has its own [company license terms](https://www.remotion.dev/license) for commercial use.
