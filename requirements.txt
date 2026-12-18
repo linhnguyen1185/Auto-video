@@ -1,0 +1,6 @@
+# Speech recognition (subtitles) on Windows / Linux / Intel Mac.
+faster-whisper
+# Face detection (text avoids faces) and skin retouch. Needs numpy.
+numpy
+opencv-python-headless<5
+# Apple Silicon Macs only (faster speech recognition). Optional: pip install mlx-whisper

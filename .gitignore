@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Everything the tool produces on your machine
+du-lieu/
+xuat/
+ban-windows/
+packaging/assets/
+remotion/node_modules/
+node_modules/

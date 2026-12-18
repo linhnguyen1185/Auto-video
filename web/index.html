@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng Reel</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+[hidden] { display: none !important }
+body { background: #111114; color: #e8e8ec; font: 13px/1.4 "Be Vietnam Pro", -apple-system, sans-serif; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) 270px; overflow: hidden }
+button, input, select, textarea { font: inherit; color: inherit }
+button, .file { background: #26262c; border: 1px solid #36363e; border-radius: 7px; padding: 5px 10px; cursor: pointer; white-space: nowrap }
+button:hover, .file:hover { background: #31313a }
+.file input { display: none }
+input[type=text], input[type=number], select, textarea { background: #1c1c21; border: 1px solid #36363e; border-radius: 6px; padding: 5px 7px; width: 100% }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 7px 12px; border-bottom: 1px solid #2a2a30 }
+header b { font-size: 15px; white-space: nowrap }
+header label { white-space: nowrap }
+header .sp { flex: 1 }
+header #pname { width: 130px }
+#export, #export2, #dl { background: #00c2d1; border-color: #00c2d1; color: #06232a; font-weight: 700 }
+#export2 { padding: 7px 16px; font-size: 14px }
+.speed { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; color: #b5b5be }
+#done video { width: 100%; max-height: 52vh; background: #000; border-radius: 8px; margin-bottom: 10px }
+#done p { overflow-wrap: anywhere; margin-bottom: 10px; color: #b5b5be }
+#done .btns a { text-decoration: none; border-radius: 7px; padding: 5px 10px }
+.tools { border: 1px solid #2f2f37; border-radius: 9px; padding: 8px; margin-bottom: 9px }
+.tools .btns { flex-wrap: wrap; align-items: center; margin-bottom: 6px }
+.sw { width: 24px; height: 24px; padding: 0; border-radius: 50% }
+.line input[type=checkbox] { margin-top: 8px }
+input[type=color] { width: 38px; height: 26px; background: none; border: 0; vertical-align: middle }
+main { display: grid; grid-template-columns: 290px minmax(0, 1fr) 270px; min-height: 0 }
+aside { border-right: 1px solid #2a2a30; overflow: auto; padding: 10px }
+aside:last-child { border: 0; border-left: 1px solid #2a2a30 }
+.tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px }
+.tabs button.on { background: #00c2d1; color: #06232a; font-weight: 700 }
+.tpl { display: block; width: 100%; text-align: left; margin-bottom: 7px; border-left: 4px solid; white-space: normal; padding: 8px 10px }
+.tpl small { display: block; color: #9a9aa4 }
+h4 { margin: 12px 0 6px; font-size: 12px; color: #9a9aa4 }
+.chips { display: flex; flex-wrap: wrap; gap: 5px }
+#script { min-height: 220px; resize: vertical; margin-bottom: 8px }
+.hint { color: #9a9aa4; margin-bottom: 8px }
+section { display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 8px; gap: 6px; background: #0a0a0c }
+#view { flex: 1; min-height: 0; max-width: 100%; aspect-ratio: 9/16; object-fit: contain; background: #000; border-radius: 6px }
+.transport { display: flex; gap: 10px; align-items: center; font-variant-numeric: tabular-nums }
+#status { min-height: 18px; color: #9fd8de; text-align: center; max-width: 100%; overflow-wrap: anywhere }
+#status.err { color: #ff8a8a } #status.ok { color: #7ee2a0 } #status a { color: inherit }
+#props label { display: block; margin-bottom: 8px; color: #b5b5be }
+#props input[type=color] { display: block; width: 60px; height: 28px; background: none; border: 0 }
+.btns { display: flex; gap: 6px } .danger { color: #ff9b9b }
+#timeline { border-top: 1px solid #2a2a30; overflow: auto; position: relative; background: #16161a; user-select: none }
+#tracks { position: relative; width: max-content; min-width: 100% }
+.row { display: flex; border-bottom: 1px solid #222228 }
+.row > b { width: 80px; flex: none; position: sticky; left: 0; z-index: 3; background: #16161a; padding: 8px 10px; color: #8d8d97; font-size: 12px }
+.ruler { height: 22px; position: relative; cursor: pointer }
+.ruler span { position: absolute; top: 3px; font-size: 10px; color: #777; border-left: 1px solid #444; padding-left: 3px }
+.lane { position: relative }
+.clip { position: absolute; height: 27px; border-radius: 5px; padding: 5px 7px; overflow: hidden; white-space: nowrap; font-size: 11px; cursor: grab; color: #111; font-weight: 600 }
+.clip.scene { background: #7fb2ff } .clip.text { background: #ffb26b } .clip.fx { background: #c8a2ff } .clip.sub { background: #86e0b0 }
+.clip.on { outline: 2px solid #fff; z-index: 2 }
+.clip i { position: absolute; right: 0; top: 0; bottom: 0; width: 8px; cursor: ew-resize; background: rgba(0,0,0,.25) }
+#playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff4d5e; z-index: 2; pointer-events: none }
+#auto, #ago { background: linear-gradient(90deg, #ff7a45, #ff4d8d); border: 0; color: #fff; font-weight: 700 }
+dialog { margin: auto; width: 420px; background: #1b1b20; color: #e8e8ec; border: 1px solid #36363e; border-radius: 14px; padding: 18px }
+dialog::backdrop { background: rgba(0,0,0,.65) }
+dialog h3 { margin-bottom: 8px } dialog label { display: block; margin-bottom: 12px }
+dialog input[type=file], dialog select { display: block; width: 100%; margin-top: 4px }
+.asset { border: 1px solid #2f2f37; border-radius: 9px; padding: 7px; margin-bottom: 7px }
+.asset .top { display: flex; gap: 8px; align-items: center; margin-bottom: 6px }
+.asset img, .asset video, .asset .emo { width: 46px; height: 46px; flex: none; object-fit: cover; border-radius: 6px; background: #000; font-size: 30px; display: grid; place-items: center }
+.asset .top div:nth-child(2) { flex: 1; min-width: 0; overflow: hidden } .asset small { display: block; color: #9a9aa4; overflow-wrap: anywhere }
+.asset input, .asset select { margin-top: 4px }
+.clip.media { background: #ff8fb0 }
+.line { display: flex; gap: 6px; margin-bottom: 5px; align-items: flex-start }
+.line button { min-width: 48px; padding: 4px 6px; font-variant-numeric: tabular-nums }
+.opt { display: block; margin-bottom: 8px; color: #b5b5be } .opt select { display: block; margin-top: 3px }
+.tick { display: block; margin-bottom: 5px }
+#mlist { max-height: 55vh; overflow: auto; margin-bottom: 10px }
+.part { display: flex; gap: 8px; align-items: center; margin-bottom: 6px }
+.part video { width: 54px; height: 54px; flex: none; object-fit: contain; background: #000; border-radius: 6px }
+.part span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+body.busy aside, body.busy header, body.busy #timeline, body.busy .transport { pointer-events: none; opacity: .6 }
+.transport { flex-wrap: wrap; justify-content: center }
+@media (max-width: 1150px) { main { grid-template-columns: 230px minmax(0, 1fr) 210px } }
+@media (max-width: 820px) {
+  body { height: auto; min-height: 100vh; overflow: auto; grid-template-rows: auto auto 270px }
+  main { grid-template-columns: minmax(0, 1fr) }
+  main > section { order: -1; height: 72vh }
+  main > aside { max-height: 60vh; border: 0; border-top: 1px solid #2a2a30 }
+}
+@media (max-height: 850px) and (min-width: 821px) { body { grid-template-rows: auto minmax(0, 1fr) 195px } section .speed, section .transport { font-size: 12px } }
+#beautybox { width: min(520px, 94vw); max-height: 92vh; overflow: auto }
+#beautybox label { display: block; margin: 7px 0 }
+.bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px }
+.bgrid input { display: block; width: 100% }
+#bpv { display: flex; gap: 8px; justify-content: center }
+#bpv[hidden] { display: none }
+#bpv figure { margin: 0; flex: 1; text-align: center }
+#bpv img { max-width: 100%; max-height: 42vh; border-radius: 8px }
+</style>
+</head>
+<body>
+<header>
+  <b>🎬 Xưởng Reel</b>
+  <button id="auto">✨ Tự dựng từ video</button>
+  <input type="text" id="pname" title="Tên file xuất">
+  <label class="file" title="Video quay sẵn, hoặc chỉ file giọng đọc. Chọn nhiều file cùng lúc để tự ghép">Nhập video / giọng đọc<input type="file" id="fvideo" accept="video/*,audio/*,.m4a,.aac,.ogg,.opus,.flac,.amr" multiple></label>
+  <label class="file">Thêm media<input type="file" id="fassets" accept="image/*,video/*,.heic" multiple></label>
+  <button id="cut">Cắt lặng</button>
+  <button id="beautybtn">💄 Làm đẹp + lọc tiếng</button>
+  <button id="subs">Tự tạo phụ đề</button>
+  <select id="ratio" title="Khung hình xuất" style="width:auto"><option value="9:16">9:16 dọc</option><option value="1:1">1:1 vuông</option><option value="16:9">16:9 ngang</option></select>
+  <select id="fit" title="Cách đặt video gốc vào khung" style="width:auto"><option value="auto">Video: tự động</option><option value="cover">Phủ kín (cắt mép)</option><option value="contain">Giữ trọn (nền mờ)</option></select>
+  <span class="sp"></span>
+  <label title="Đổi màu chủ đạo cả video">Màu <input type="color" id="accent"></label>
+  <label><input type="checkbox" id="music"> Nhạc</label>
+  <input type="range" id="musicVol" min="0" max="100" style="width:70px" title="Âm lượng nhạc">
+  <label><input type="checkbox" id="sfx"> SFX</label>
+  <label title="Kéo nếu khuôn mặt bị cắt ở các khung nhỏ">Khung mặt <input type="range" id="faceY" min="0" max="100" style="width:70px"></label>
+  <label title="Tự dời chữ và hình ra khỏi khuôn mặt"><input type="checkbox" id="avoid"> Né mặt</label>
+  <button id="undo">↶</button>
+  <button id="save" title="Lưu file dự án để mở ra sửa tiếp">Lưu dự án</button>
+  <label class="file">Mở<input type="file" id="fproject" accept=".json"></label>
+  <label id="remwrap" hidden title="Sau khi xuất, Remotion tự thêm loé sáng chuyển cảnh, chùm hình, viền tự vẽ, bụi sáng"><input type="checkbox" id="rem" checked> Hiệu ứng Remotion</label>
+  <button id="export">⬇ Xuất video</button>
+</header>
+<main>
+  <aside>
+    <div class="tabs"><button class="on" data-pane="templates">Mẫu sẵn</button><button data-pane="theme">Giao diện</button><button data-pane="library">Hiệu ứng</button><button data-pane="writer">Kịch bản</button><button data-pane="lines">Phụ đề</button><button data-pane="assets">Media</button></div>
+    <div class="pane" id="templates"><p class="hint">Bấm một mẫu: tự tạo giọng đọc, cảnh, chữ, phụ đề.</p></div>
+    <div class="pane" id="theme" hidden></div>
+    <div class="pane" id="library" hidden><div id="titles"></div><p class="hint">Thêm tại vị trí vạch đỏ.</p></div>
+    <div class="pane" id="writer" hidden>
+      <p class="hint">Mỗi câu một dòng. Bọc *từ khoá* bằng dấu sao để tô nổi.</p>
+      <textarea id="script" placeholder="AI bây giờ *đáng sợ* thật.&#10;Nó tự cắt video chỉ trong *30 giây*.&#10;Bình luận *EDIT* để nhận hướng dẫn."></textarea>
+      <label class="hint">Tốc độ đọc: chậm <input type="range" id="rate" value="230" min="150" max="320" step="10"> nhanh</label>
+      <button id="make">Dựng video từ kịch bản</button>
+    </div>
+    <div class="pane" id="lines" hidden></div>
+    <div class="pane" id="assets" hidden>
+      <p class="hint">Thêm ảnh, icon, video minh hoạ: tool tự đặt vào đoạn đang nói về nó. Ghi mô tả (nói về gì) thì khớp chính xác hơn, và mô tả cũng là chú thích trên hình.</p>
+      <div class="btns"><label class="file">＋ Ảnh / video<input type="file" id="fassets2" accept="image/*,video/*,.heic" multiple></label></div>
+      <div class="btns" style="margin-top:6px"><input type="text" id="emoji" placeholder="Icon, ví dụ 💰"><button id="addicon">Thêm icon</button></div>
+      <button id="arrange" style="margin:8px 0;width:100%">✨ Tự xếp theo lời nói</button>
+      <div id="alist"></div>
+    </div>
+  </aside>
+  <section>
+    <canvas id="view" width="1080" height="1920"></canvas>
+    <div class="transport"><button id="play">▶</button><span id="clock"></span><span>Thu phóng</span><input type="range" id="zoom" min="15" max="140" value="40"><button id="export2">💾 Lưu thành video (MP4)</button></div>
+    <div class="speed" id="speedbar" hidden><span>Tốc độ giọng: chậm</span><input type="range" id="vspeed" min="0.7" max="1.6" step="0.05" value="1"><span>nhanh</span><b id="vspeedv">1.00×</b><button id="vspeedgo">Áp dụng</button></div>
+    <div id="status"></div>
+  </section>
+  <aside id="props"></aside>
+</main>
+<div id="timeline"><div id="tracks"></div><div id="playhead"></div></div>
+<dialog id="autobox">
+  <h3>✨ Tự dựng từ video của bạn</h3>
+  <p class="hint">Tool nghe giọng nói, chia phụ đề, rồi xếp cảnh, hiệu ứng và cửa sổ Editor theo kiểu bạn chọn.</p>
+  <label>Video gốc hoặc giọng đọc (chọn nhiều thì tự ghép) <input type="file" id="fauto" accept="video/*,audio/*,image/*,.m4a,.aac,.ogg,.opus,.flac,.amr,.heic" multiple></label>
+  <p class="hint">Chỉ có giọng đọc cũng dựng được: tool tự làm hình nền, chữ động và hiệu ứng. Chọn kèm ảnh để làm minh hoạ.</p>
+  <label id="reuse"><input type="checkbox" id="usecur"> Dùng video đang mở (dựng lại theo kiểu khác)</label>
+  <label>Kiểu dựng <select id="astyle"></select></label>
+  <label><input type="checkbox" id="acut" checked> Cắt khoảng lặng trước khi dựng</label>
+  <label><input type="checkbox" id="aenh" checked> Làm đẹp da + lọc tạp âm (chỉnh mức ở nút 💄)</label>
+  <label><input type="checkbox" id="atheme" checked> Dùng luôn bộ màu và chữ đi kèm kiểu dựng</label>
+  <label>Tốc độ giọng: <b id="aspeedv">1.00×</b><input type="range" id="aspeed" min="0.7" max="1.6" step="0.05" value="1" style="display:block;width:100%"><small>Kéo trái để đọc chậm, kéo phải để đọc nhanh. 1.00× là giữ nguyên.</small></label>
+  <label><input type="checkbox" id="shuffle"> Mỗi video mới tự đổi một bộ giao diện khác</label>
+  <div class="btns"><button id="ago">Bắt đầu dựng</button><button id="aclose">Đóng</button></div>
+</dialog>
+<dialog id="mergebox">
+  <h3>🎞 Ghép video</h3>
+  <p class="hint">Xếp theo thứ tự tên file. Bấm ▲ ▼ để đổi, ✕ để bỏ.</p>
+  <div id="mlist"></div>
+  <div class="btns"><button id="mgo">Ghép và tự dựng</button><button id="mclose">Đóng</button></div>
+</dialog>
+<dialog id="beautybox">
+  <h3>💄 Làm đẹp hình + làm trong giọng</h3>
+  <label>Kiểu làm đẹp <select id="bpreset"></select></label>
+  <div class="bgrid">
+    <label>Mịn da <b></b><input type="range" id="b_smooth" min="0" max="100"></label>
+    <label>Sáng da <b></b><input type="range" id="b_bright" min="0" max="100"></label>
+    <label>Hồng hào <b></b><input type="range" id="b_rosy" min="0" max="100"></label>
+    <label>Nét hơn <b></b><input type="range" id="b_sharp" min="0" max="100"></label>
+  </div>
+  <label>Màu phim <select id="b_tone"><option value="none">Giữ màu gốc</option><option value="tuoi">Tươi rực</option><option value="am">Ấm áp</option><option value="mat">Mát, trong</option><option value="hong">Hồng nhẹ</option><option value="dienanh">Điện ảnh</option></select></label>
+  <label><input type="checkbox" id="b_auto"> Tự cân sáng cho video tối, xỉn màu</label>
+  <label><input type="checkbox" id="b_denoise"> Khử hạt nhiễu (quay thiếu sáng)</label>
+  <label>Giọng nói <select id="bclean"><option value="">Giữ tiếng gốc</option><option value="nhe">Lọc ồn nhẹ, giọng trong hơn</option><option value="manh">Lọc ồn mạnh (quạt, xe, phòng vang ồn)</option></select></label>
+  <div id="bpv" hidden><figure><img id="bbefore" alt=""><figcaption>Trước</figcaption></figure><figure><img id="bafter" alt=""><figcaption>Sau</figcaption></figure></div>
+  <p class="hint" id="bmsg"></p>
+  <div class="btns"><button id="bsee">👁 Xem thử khung đang đứng</button><button id="bapply">Áp dụng cho video đang mở</button><button id="bclose">Đóng</button></div>
+</dialog>
+<dialog id="done">
+  <h3>✅ Đã lưu video</h3>
+  <video id="donev" controls playsinline></video>
+  <p id="donep"></p>
+  <div class="btns"><a id="dl" download>⬇ Tải về máy</a><button id="reveal">📂 Mở thư mục chứa video</button><button id="doneclose">Đóng</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+XƯỞNG REEL - BẢN WINDOWS 64-BIT (bản thử, chưa được chạy thử trên Windows)
+
+CẬP NHẬT TỪ BẢN CŨ
+- Đóng cửa sổ đen của tool trước, rồi chạy bộ cài mới đè lên C:\XuongReel.
+- Sau khi mở, nhập lại video (video nhập bằng bản cũ đã bị cắt sẵn thành khung dọc).
+
+CÀI ĐẶT
+1. Giải nén file zip, bấm đúp XuongReel-Setup.exe.
+2. Nếu Windows báo "Windows protected your PC": bấm More info > Run anyway
+   (bộ cài chưa có chữ ký số nên Windows cảnh báo).
+3. Cài vào C:\XuongReel (giữ nguyên, không đổi sang thư mục có dấu tiếng Việt).
+
+CHẠY
+- Bấm biểu tượng "Xưởng Reel" trên màn hình. Một cửa sổ đen hiện ra, sau đó trình duyệt
+  mở http://127.0.0.1:8787. Dùng Chrome hoặc Edge.
+- GIỮ cửa sổ đen khi đang làm. Đóng nó là tắt tool.
+- Video xuất ra nằm ở C:\XuongReel\app\xuat.
+
+KHUNG HÌNH
+- Ô chọn trên thanh công cụ: 9:16 dọc, 1:1 vuông, 16:9 ngang. Đổi lúc nào cũng được, xem trước đổi ngay.
+- "Video: tự động": tỉ lệ gần nhau thì phủ kín, lệch nhiều thì giữ trọn trên nền mờ. Có thể chọn tay.
+
+LƯU Ý
+- Lần đầu tạo phụ đề phải có mạng: tool tải mô hình nghe giọng khoảng 1,6 GB, chờ lâu là bình thường.
+- Nghe giọng chạy bằng CPU: video 1 phút có thể mất vài phút.
+- Máy ảnh yếu: đặt biến môi trường WHISPER_MODEL=small để dùng mô hình nhỏ hơn (kém chính xác hơn).
+- Ảnh HEIC chưa mở được, hãy đổi sang JPG.
+- Media thêm vào được xếp theo tên file và mô tả bạn ghi (bản Windows không đọc chữ trong ảnh).
+- 5 mẫu sẵn chỉ có lời đọc nếu Windows có giọng tiếng Việt cho ứng dụng; không có thì mẫu không có tiếng nói.
+- Font chữ tải từ Google Fonts nên cần mạng.
+
+LỖI
+Chụp lại cửa sổ đen và thông báo đỏ trong tool rồi gửi lại để sửa.
+
+GHÉP NHIỀU VIDEO
+- Bấm "Nhập video" rồi giữ Ctrl để chọn nhiều file (hoặc kéo thả vào cửa sổ), đổi thứ tự, bấm "Ghép và tự dựng".
+
+HIỆU ỨNG REMOTION
+- Ô "Hiệu ứng Remotion" cạnh nút Xuất MP4, bật sẵn. Xuất xong tool dựng thêm một file tên ...-remotion.mp4,
+  mất thêm vài phút. Chỉ thấy hiệu ứng trong file xuất, không hiện ở khung xem trước.
+- Lần đầu chạy, Windows có thể hỏi quyền cho node.exe: tool chỉ chạy trong máy bạn.
+
+GIAO DIỆN
+- Tab "Giao diện" ở cột trái: bộ phối sẵn, phông chữ, bảng màu, khung, nền, kiểu phụ đề, chuyển cảnh, ảnh mặc định.
+- Phông chữ tải từ Google Fonts nên cần mạng.
+
+CHỈ CÓ GIỌNG ĐỌC
+- Bấm "Nhập video / giọng đọc", chọn file mp3, m4a, wav... Muốn có ảnh minh hoạ thì dùng nút "Tự dựng từ video" và chọn kèm ảnh.
+- Tool tự làm hình nền chuyển động, phụ đề, chữ động và hiệu ứng.
+
+LƯU VIDEO, TỐC ĐỘ, MÀU PHỤ ĐỀ
+- Bấm "Lưu thành video (MP4)" dưới khung xem trước. Xong bấm "Mở thư mục chứa video".
+- Kéo thanh "Tốc độ giọng" rồi bấm "Áp dụng".
+- Tab Phụ đề: chọn từng dòng hoặc tất cả, bấm ô màu.
+
+LÀM ĐẸP HÌNH, LỌC TIẾNG
+- Nút "Làm đẹp + lọc tiếng": chọn kiểu, bấm "Xem thử", rồi "Áp dụng". Video dài thì đợi vài phút.
