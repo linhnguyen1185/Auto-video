@@ -32,7 +32,7 @@ Auto-video (the app window is titled *Xưởng Reel*, "Reel Workshop") is a loca
 Requirements: **Python 3.10+**, **ffmpeg** on your `PATH`, and **Chrome** (or Edge).
 
 ```bash
-git clone https://github.com/<your-account>/Auto-video.git
+git clone https://github.com/linhnguyen1185/Auto-video.git
 cd Auto-video
 python3 -m pip install -r requirements.txt     # Windows: py -m pip install -r requirements.txt
 python3 server.py --open                       # opens http://127.0.0.1:8787
